@@ -1,0 +1,14 @@
+{
+  "ID": "B8C0D9E2F3A445678901234567890CD",
+  "Disabled": false,
+  "ActionKeyword": "{",
+  "Name": "VS Code 最近工作区（社区）",
+  "Author": "zhy617",
+  "Version": "1.0.0",
+  "Language": "csharp",
+  "Website": "https://github.com/zhy617/Powertoys-Run-VScode-Workspace",
+  "ExecuteFileName": "Community.PowerToys.Run.Plugin.VSCodeRecentWorkspaces.dll",
+  "IsGlobal": false,
+  "IcoPathDark": "Images\\vscode.dark.png",
+  "IcoPathLight": "Images\\vscode.light.png"
+}

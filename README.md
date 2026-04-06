@@ -42,7 +42,7 @@
 
    `%LocalAppData%\Microsoft\PowerToys\PowerToys Run\Plugins\VSCodeWorkspaces\`
 
-   解压后该目录内应直接可见 `plugin.json`、`Community.PowerToys.Run.Plugin.VSCodeRecentWorkspaces.dll` 与 `Images` 等文件。
+   解压后该目录内应直接可见 `plugin.json`、`Zhy617.PowertoysRun.VSCodeWorkspaces.dll` 与 `Images` 等文件。
 3. **重启 PowerToys**（或至少重启 PowerToys Run），在 **PowerToys 设置 → PowerToys Run → 插件** 中确认 **「VS Code 最近工作区（社区）」** 已启用。
 
 > 若升级版本，建议先退出 PowerToys，用新文件覆盖旧插件目录后再启动。
@@ -87,11 +87,15 @@ dotnet build VSCodeWorkspaces.sln -c Release -p:Platform=ARM64
 - **列表为空**  
   请先用 VS Code 正常打开几次项目或工作区文件，再重试 Run；并确认安装在常见路径（如 `%LocalAppData%\Programs\Microsoft VS Code\Code.exe`）或通过 Scoop / PATH 可找到 `Code.exe`。
 
-- **插件显示「初始化错误」**  
-  本插件在首次查询时再加载图标与实例信息；若仍报错，可查看 PowerToys 日志并确认仅使用与系统架构一致的构建（x64 / ARM64）。若日志出现 `Assembly with same name is already loaded`，说明本插件目录与 PowerToys 自带的 VS Code 工作区插件曾共用同一 DLL 名；自 v1.0.1 起本仓库输出为 `Community.PowerToys.Run.Plugin.VSCodeRecentWorkspaces.dll`，可与自带版本并存。
+- **插件显示「初始化失败」/ 日志 `Assembly with same name is already loaded`**  
+  PowerToys 0.98+ 已内置名为「VS Code Workspaces」的插件，会先加载程序集 `Community.PowerToys.Run.Plugin.VSCodeWorkspaces`。若本社区插件仍使用**同名** `Community.PowerToys.Run.Plugin.VSCodeWorkspaces.dll`，第二个副本无法加载。  
+  **处理**：使用本仓库构建的 `Zhy617.PowertoysRun.VSCodeWorkspaces.dll`，并**删除**插件目录里旧的 `Community.PowerToys.Run.Plugin.VSCodeWorkspaces.dll`、`.pdb` 及旧的 `.deps.json`，再重启 PowerToys。内置版与本插件可并存（程序集名不同）。
 
-- **从旧版 zip（`Community.PowerToys.Run.Plugin.VSCodeWorkspaces.dll`）升级**  
-  用新版本覆盖插件目录后，可手动删除目录内旧的 `Community.PowerToys.Run.Plugin.VSCodeWorkspaces.dll`，避免残留。
+- **插件显示其他「初始化错误」**  
+  本插件在首次查询时再加载图标与实例信息；若仍报错，请查看 `%LocalAppData%\Microsoft\PowerToys\PowerToys Run\Logs\` 下当日日志，并确认使用与系统架构一致的构建（x64 / ARM64）。
+
+- **从旧版（`Community.PowerToys.Run.Plugin.VSCodeWorkspaces.dll`）升级**  
+  用新版本覆盖插件目录后，务必删除残留的 `Community.PowerToys.Run.Plugin.VSCodeWorkspaces.dll` / `.pdb`，避免与 `plugin.json` 中的 `ExecuteFileName` 不一致。
 
 - **激活词冲突**  
   在 PowerToys Run 插件设置中为「VS Code 最近工作区（社区）」指定其他 **操作关键字**，或按需开启全局模式（若你自行修改 `plugin.json` 中的相关选项，请自行承担兼容性风险）。

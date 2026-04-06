@@ -44,7 +44,7 @@ Get-ChildItem .\dist\* | ForEach-Object {
 ## Windows
 
 ```powershell
-$VERSION = "v1.1.0"
+$VERSION = "v1.0.0"
 gh release create $VERSION `
   --title "$VERSION" `
   --notes-file .\scripts\RELEASE_NOTES.md `

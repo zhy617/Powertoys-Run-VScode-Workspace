@@ -7,7 +7,7 @@
   "Version": "1.0.0",
   "Language": "csharp",
   "Website": "https://github.com/zhy617/Powertoys-Run-VScode-Workspace",
-  "ExecuteFileName": "Community.PowerToys.Run.Plugin.VSCodeRecentWorkspaces.dll",
+  "ExecuteFileName": "Zhy617.PowertoysRun.VSCodeWorkspaces.dll",
   "IsGlobal": false,
   "IcoPathDark": "Images\\vscode.dark.png",
   "IcoPathLight": "Images\\vscode.light.png"

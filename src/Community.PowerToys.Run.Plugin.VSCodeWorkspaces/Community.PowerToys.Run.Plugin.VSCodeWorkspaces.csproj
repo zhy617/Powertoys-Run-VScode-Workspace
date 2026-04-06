@@ -4,8 +4,8 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>Community.PowerToys.Run.Plugin.VSCodeWorkspaces</RootNamespace>
-    <!-- 与 PowerToys 自带的 Community.PowerToys.Run.Plugin.VSCodeWorkspaces.dll 区分，避免同进程内程序集重名 -->
-    <AssemblyName>Community.PowerToys.Run.Plugin.VSCodeRecentWorkspaces</AssemblyName>
+    <!-- PowerToys 0.98+ 已内置同名程序集 Community.PowerToys.Run.Plugin.VSCodeWorkspaces；必须使用不同 AssemblyName，否则报「Assembly with same name is already loaded」。 -->
+    <AssemblyName>Zhy617.PowertoysRun.VSCodeWorkspaces</AssemblyName>
     <UseWPF>true</UseWPF>
     <Platforms>x64;ARM64</Platforms>
     <PlatformTarget>$(Platform)</PlatformTarget>
@@ -25,11 +25,12 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Always：避免「输出目录里 png 比源文件时间新」时 PreserveNewest 跳过复制，导致换图/覆盖后 Release 仍是不旧占位图。 -->
     <None Include="plugin.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="Images\*.png">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
   </ItemGroup>
 </Project>

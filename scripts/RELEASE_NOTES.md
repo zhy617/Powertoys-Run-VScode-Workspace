@@ -1,3 +1,3 @@
-## VS Code Recent Workspace（Community）· PowerToys Run Plugin
+## v1.0.1
 
-Release Plugin
+- Fix the first workspace launch opening VS Code with a hidden window.
